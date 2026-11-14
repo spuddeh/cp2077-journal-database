@@ -159,7 +159,7 @@ with `maleVariant` empty; the build falls back to `maleVariant` when the first i
 ## Regenerating from the game
 
 `build.py` reads four WolvenKit-JSON files that are not committed, because they are
-118 MB and derive entirely from the game install. Produce them with the wolvenkit MCP:
+118 MB and derive entirely from the game install. Convert each with WolvenKit:
 
 | Game path | Save to |
 | --- | --- |
@@ -168,13 +168,13 @@ with `maleVariant` empty; the build falls back to `maleVariant` when the first i
 | `base\localization\en-us\onscreens\onscreens_final.json` | `raw/onscreens_base.json` |
 | `ep1\localization\en-us\onscreens\onscreens_final.json` | `raw/onscreens_ep1.json` |
 
-All four go through `convert_to_json` - the localization files are cooked CR2W despite
+All four must be converted to JSON, not extracted raw - the localization files are cooked CR2W despite
 the `.json` extension, so extracting them raw yields binary.
 
 Spoken dialogue is a fifth input, `raw/subtitles_en_us.jsonl`, and it is not four files but
-3,841 - one subtitle resource per scene. Sweeping them one call at a time is not viable, so
+3,841 - one subtitle resource per scene. Exporting them one at a time is not viable, so
 `sweep_subtitles.wscript` does the whole set inside WolvenKit in about eight seconds. Run it
-through the MCP's `run_wscript` and copy its output into `raw/`. The build skips subtitles
+in WolvenKit's script manager and copy its output into `raw/`. The build skips subtitles
 and says so if that file is absent.
 
 Speakers are a sixth input, `raw/speakers*.jsonl`, from `sweep_speakers.wscript` over the

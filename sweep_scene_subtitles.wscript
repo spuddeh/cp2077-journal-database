@@ -13,7 +13,7 @@
 // Measured against a line already in the archive: sig 1 matched text_male and sig 2 matched text,
 // which is the reverse of the order the field names suggest.
 //
-// Run it with the wolvenkit MCP's run_wscript, then copy the output into raw/.
+// Run it in WolvenKit's script manager, then copy the output into raw/.
 
 const OUT = [];
 let files = 0, withStore = 0, errs = 0, lines = 0;

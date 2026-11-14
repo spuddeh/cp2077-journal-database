@@ -1,9 +1,9 @@
 // Sweep every en-us subtitle resource into one JSONL for build.py.
 //
-// There are 3,800 of them - one per scene - so they cannot go through the MCP a call at a
+// There are 3,800 of them - one per scene - so they cannot be exported one at a
 // time. This runs the whole set inside WolvenKit in about eight seconds.
 //
-// Run it with the wolvenkit MCP's run_wscript, then copy the output into raw/.
+// Run it in WolvenKit's script manager, then copy the output into raw/.
 
 const NEEDLE = '\\localization\\en-us\\subtitles\\';
 

@@ -6,7 +6,8 @@ payload's content is not text: a run of NUL bytes, or a fragment carrying anothe
 WolvenKit's converter in Python and through a wscript gives the identical bytes - so it is
 CD PROJEKT RED's data rather than a conversion fault.
 
-Writes raw/corrupt_payloads.json and prints a per-quest summary.
+Reads the sweep_scene_subtitles.wscript output (raw/scene_subtitles_en_us.jsonl, or the path given
+as the first argument), writes raw/corrupt_payloads.json and prints a per-quest summary.
 """
 
 import json
@@ -18,7 +19,7 @@ from collections import Counter, defaultdict
 sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SWEEP = r"D:\Modding\CP2077 Mods\.cyberdeck-dump\wscript\raw\scene_subtitles_en_us.jsonl"
+SWEEP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "raw", "scene_subtitles_en_us.jsonl")
 
 # A locale tag left in the payload, with its first byte overwritten: \x00l-pl, \x00e-de, \x00r-br.
 LOCALE_FRAGMENT = re.compile(r"^\x00[a-z]-[a-z]{2}")
