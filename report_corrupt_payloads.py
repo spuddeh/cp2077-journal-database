@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SWEEP = r"D:\Modding\CP2077 Mods\.wkit-mcp-dump\wscript\raw\scene_subtitles_en_us.jsonl"
+SWEEP = r"D:\Modding\CP2077 Mods\.cyberdeck-dump\wscript\raw\scene_subtitles_en_us.jsonl"
 
 # A locale tag left in the payload, with its first byte overwritten: \x00l-pl, \x00e-de, \x00r-br.
 LOCALE_FRAGMENT = re.compile(r"^\x00[a-z]-[a-z]{2}")
