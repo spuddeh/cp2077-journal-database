@@ -1,7 +1,30 @@
 # What each game version changed
 
 Counts compare one build of the archive with the build before it, matched by `id`. Each build
-is a tag: `v2.31.0`, `v2.5.0`.
+is a tag: `v2.31.0`, `v2.5.0`, `v2.51.0`.
+
+## Game 2.51
+
+112,200 entries, up from 112,197.
+
+| Kind | 2.5 | 2.51 | New | Removed | Changed |
+| --- | --- | --- | --- | --- | --- |
+| `subtitle` | 107,104 | 107,107 | 3 | 0 | 1 |
+| `sms` | 575 | 575 | 0 | 0 | 2 |
+| `quest` | 396 | 396 | 0 | 0 | 2 |
+
+Every other kind is the same entry for entry.
+
+- **New dialogue:** three Clampdown (`mq062`) lines, two in `mq062_13_escape_finalchoice_substation`
+  and one in `mq062_02_hook_entrance_visitor`.
+- **Wakako's `mq062_fail_01` thread** gains three messages (9 to 12), for the run where V shoots
+  their way out of the hook.
+- **Alex's "Slider's a flatline?" thread:** the typo "wih" is fixed in both of V's replies.
+- **`mq062_clampdown`** gains the objective `mq062_escape_objective_04a`, "Defeat all enemies.",
+  which reuses `sq021_sick_dreams`'s LocKey. That quest's objective now resolves its `loc_path`
+  through the same string.
+- **One glamdoc line** in `pac_wwe_glamdoc_01` is addressed to `pac wwe glamdoc 01`, where it
+  was `pac wwe glamdoc android`.
 
 ## Game 2.5 (Edgerunners 2 Update)
 

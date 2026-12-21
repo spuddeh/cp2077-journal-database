@@ -12,7 +12,7 @@ search, SQL with saved queries, and every record, with nothing to install.
 
 | Kind | Entries | What it is |
 | --- | --- | --- |
-| `subtitle` | 107,104 | Spoken dialogue, one record per line |
+| `subtitle` | 107,107 | Spoken dialogue, one record per line |
 | `shard` | 1,837 | Shards and journal entries the player picks up |
 | `mail` | 736 | Emails on computers and terminals |
 | `internet` | 678 | Pages of the in-game internet |
@@ -120,7 +120,7 @@ own.
 A subtitle resource names no speaker. A `.scene` does: every `scnscreenplayDialogLine`
 carries the subtitle's own id in `locstringId.ruid`, alongside `speaker` and `addressee`
 actor ids that resolve against that scene's `actors` list. Sweeping all 8,612 scenes
-attributes **107,007 of 107,104 lines**, and gives who each line is aimed at for free.
+attributes **107,010 of 107,107 lines**, and gives who each line is aimed at for free.
 
 ```sql
 -- everything one character says
@@ -186,7 +186,7 @@ build merges every `speakers*.jsonl` in `raw/`, and attributes nothing if none a
 python build.py               # full rebuild
 ```
 
-Re-run it after a game patch. The counts above come from game version 2.5.
+Re-run it after a game patch. The counts above come from game version 2.51.
 
 ## Relation to the Nexus archive
 
