@@ -1,6 +1,6 @@
 # What each game version changed
 
-Counts compare one build of the archive with the build before it, matched by `id`. Each build
+Counts compare one build of the database with the build before it, matched by `id`. Each build
 is a tag: `v2.31.0`, `v2.5.0`, `v2.51.0`.
 
 ## Game 2.51

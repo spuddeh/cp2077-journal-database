@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Night City text archive</title>
+<title>Night City journal database</title>
 <link rel="stylesheet" href="vendor/codemirror/codemirror.min.css">
 <link rel="stylesheet" href="vendor/codemirror/show-hint.min.css">
 <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
 <body>
 
 <header>
-  <h1>Night City <span class="accent">text archive</span></h1>
+  <h1>Night City <span class="accent">journal database</span></h1>
   <span class="counts" id="counts">connecting to the database&hellip;</span>
   <span class="stats" id="stats"></span>
   <nav class="tabs">
@@ -74,7 +74,7 @@
       <p>The SQL tab reads the same database directly. <code>entries</code> holds one row per
       entry, with its full record as JSON in <code>data</code>; <code>search</code> is the
       FTS5 index over <code>title</code> and <code>text</code>. The
-      <a href="https://github.com/spuddeh/cp2077-journal-archive/blob/main/USAGE.md">query
+      <a href="https://github.com/spuddeh/cp2077-journal-database/blob/main/USAGE.md">query
       cookbook</a> has the shapes that answer real questions, and the traps that make a wrong
       answer look like a right one.</p>
       <p>The page queries a SQLite database over HTTP range requests, so only the parts a
@@ -85,8 +85,8 @@
       <h2>Where it comes from</h2>
       <p>The text is read from the game's journal resource, subtitle resources and scene
       files, and resolved against the English string tables. The extraction scripts and the
-      archive as JSONL are in
-      <a href="https://github.com/spuddeh/cp2077-journal-archive">the repository</a> this
+      database as JSONL are in
+      <a href="https://github.com/spuddeh/cp2077-journal-database">the repository</a> this
       site is published from.</p>
 
       <h2>Whose it is</h2>

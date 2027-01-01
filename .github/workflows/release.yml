@@ -1,0 +1,38 @@
+# A tag v<game>.<n>, such as v2.51.0, builds the database and publishes it with the hash of the
+# uncompressed file. A tag for another game version than GAME_VERSION stops here.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  DATABASE: journal
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Build the database
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v"$(cat GAME_VERSION)"\.[0-9]+$ ]]
+          python build.py --db-only
+          mv data/journal.db journal.db
+          sha256sum "$DATABASE.db" | tee "$DATABASE.db.sha256"
+          zip -9 "$DATABASE.db.zip" "$DATABASE.db"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$DATABASE.db.zip" "$DATABASE.db.sha256" --title "$GITHUB_REF_NAME" \
+            --notes "The database, built from this tag. The .sha256 file is the hash of the unzipped database."

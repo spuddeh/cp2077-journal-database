@@ -1,5 +1,5 @@
 # Build the database from the committed JSONL and deploy the site to GitHub Pages. The
-# database is never committed: data/*.jsonl is the archive, everything else derives from it.
+# database is never committed: data/*.jsonl is the source, everything else derives from it.
 name: pages
 
 on:
@@ -9,6 +9,7 @@ on:
       - "data/*.jsonl"
       - "site/**"
       - "build.py"
+      - "GAME_VERSION"
       - "scripts/split_db.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

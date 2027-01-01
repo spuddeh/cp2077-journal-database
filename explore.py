@@ -116,7 +116,7 @@ def main() -> int:
     url = f"http://127.0.0.1:{args.port}/"
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.daemon_threads = True
-    print(f"Night City text archive: {url}   (Ctrl+C to stop)")
+    print(f"Night City journal database: {url}   (Ctrl+C to stop)")
     if not args.no_open:
         webbrowser.open(url)
     try:

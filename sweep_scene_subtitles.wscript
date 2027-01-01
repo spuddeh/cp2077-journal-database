@@ -10,7 +10,7 @@
 //
 //   1 = male       2 = female       3 = one take for both
 //
-// Measured against a line already in the archive: sig 1 matched text_male and sig 2 matched text,
+// Measured against a line already in the database: sig 1 matched text_male and sig 2 matched text,
 // which is the reverse of the order the field names suggest.
 //
 // Run it in WolvenKit's script manager, then copy the output into raw/.

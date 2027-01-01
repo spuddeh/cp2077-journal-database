@@ -9,14 +9,17 @@ use --virtual-time-budget harnesses for this site: virtual time starves the work
 synchronous XHR and manufactures hangs."""
 
 import json
+import os
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 
 import websocket
 
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+CHROME = os.environ.get("CHROME") or os.path.join(
+    os.environ.get("ProgramFiles", ""), "Google", "Chrome", "Application", "chrome.exe")
 PORT = 9333
 
 
@@ -27,7 +30,7 @@ def main():
     proc = subprocess.Popen([
         CHROME, "--headless=new", "--disable-gpu", "--no-first-run",
         "--remote-debugging-port=" + str(PORT), "--remote-allow-origins=*",
-        "--user-data-dir=" + sys.argv[4] if len(sys.argv) > 4 else "--user-data-dir=C:\\Users\\spudd\\AppData\\Local\\Temp\\cdp-profile",
+        "--user-data-dir=" + (sys.argv[4] if len(sys.argv) > 4 else os.path.join(tempfile.gettempdir(), "cdp-profile")),
         "about:blank",
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:

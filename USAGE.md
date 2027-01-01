@@ -3,7 +3,7 @@
 The shapes that answer real questions against `data/journal.db`. Each one is here because it
 came up, not because it completes a matrix.
 
-Run them however is convenient. The [website](https://spuddeh.github.io/cp2077-journal-archive/) and `python explore.py` put them in a browser - the SQL box takes
+Run them however is convenient. The [website](https://spuddeh.github.io/cp2077-journal-database/) and `python explore.py` put them in a browser - the SQL box takes
 any of these, and the saved-query list carries the ones below. Or from a shell:
 
 ```bash

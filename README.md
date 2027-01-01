@@ -1,4 +1,4 @@
-# Cyberpunk 2077 text archive
+# Cyberpunk 2077 journal database
 
 Every word of text in the game: the journal resource - shards, phone conversations, codex
 entries, computer mail and files, the in-game internet, the quest log, the tarot readings -
@@ -7,7 +7,7 @@ JSONL plus a SQLite database with a full-text index.
 
 Built for querying, not for browsing. One `SELECT` replaces reading thousands of files.
 
-**Query it in the browser: https://spuddeh.github.io/cp2077-journal-archive/** - full-text
+**Query it in the browser: https://spuddeh.github.io/cp2077-journal-database/** - full-text
 search, SQL with saved queries, and every record, with nothing to install.
 
 | Kind | Entries | What it is |
@@ -21,6 +21,7 @@ search, SQL with saved queries, and every record, with nothing to install.
 | `quest` | 396 | Quest log: description, phases, objectives |
 | `file` | 333 | Non-email files on computers and terminals |
 | `tarot` | 40 | Tarot card readings |
+| `transcript` | 1,095 | Recorded lines the game ships without English text, written down by speech recognition |
 
 Base game and Phantom Liberty, tagged per entry by `source`. What each game version changed is in [CHANGES.md](CHANGES.md).
 
@@ -85,7 +86,7 @@ Common to every kind:
 | Field | Meaning |
 | --- | --- |
 | `id` | Stable slug, `kind/journal/folder/chain/entry_id` |
-| `kind` | One of the eight above |
+| `kind` | One of the kinds above |
 | `source` | `base` or `ep1` |
 | `journal_id` | The entry's own id in the journal resource |
 | `path` | Its folder chain, as authored |
@@ -205,8 +206,8 @@ This build reads the journal from the game rather than reusing that extraction.
 ## Getting a copy
 
 ```bash
-git clone https://github.com/spuddeh/cp2077-journal-archive.git
-cd cp2077-journal-archive
+git clone https://github.com/spuddeh/cp2077-journal-database.git
+cd cp2077-journal-database
 python build.py --db-only     # data/*.jsonl -> data/journal.db
 python explore.py
 ```
@@ -238,6 +239,6 @@ this repository's own work, and they are [MIT licensed](LICENSE). This is an uno
 work under the CD PROJEKT RED [fan content guidelines](https://www.cdprojektred.com/en/fan-content),
 non-commercial, and is not approved/endorsed by CD PROJEKT RED.
 
-This archive was built with the assistance of an LLM. Every count in this README was run
+This database was built with the assistance of an LLM. Every count in this README was run
 against the database rather than estimated. No rogue AIs were permitted through the
 Blackwall.
