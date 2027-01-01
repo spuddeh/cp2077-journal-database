@@ -1,7 +1,7 @@
 """Write down the recorded lines the game ships without English subtitle text, to data/transcript.jsonl.
 
 The quest database lists every line a scene speaks and whether a recording ships. A recorded line with no subtitle here is
-exported from the game through Cyberdeck and transcribed on this machine by ffmpeg's whisper filter. The result is speech
+exported from the game and transcribed on this machine by ffmpeg's whisper filter. The result is speech
 recognition, not the game's own text, so it has its own kind: transcript.
 
     python transcribe.py --quest-db ../cp2077-quest-database/data/quest.db --vo-files ../cp2077-quest-database/data/vo_files.txt \
